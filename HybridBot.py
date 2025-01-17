@@ -1,0 +1,28 @@
+from typing import Optional
+from schnapsen.game import Bot, PlayerPerspective, Move, GamePhase
+from schnapsen.bots.minimax import MiniMaxBot
+from schnapsen.bots.ml_bot import MLPlayingBot
+import pathlib
+
+class HybridBot(Bot):
+    def __init__(self, model_location: Optional[pathlib.Path] = None):
+        """
+        Initialize the hybrid bot with both ML (Phase 1) and Minimax (Phase 2) capabilities
+        """
+        # Initialize minimax bot for phase 2
+        self.delegate_phase2 = MiniMaxBot()
+        
+        # Handle ML bot model for phase 1
+        if model_location is None:
+            # Get the base directory (src/schnapsen)
+            base_dir = pathlib.Path(__file__).parent.parent
+            model_location = base_dir / "ML_models" / 'test_model'
+            
+        # Create ML bot for phase 1
+        self.delegate_phase1 = MLPlayingBot(model_location=model_location)
+
+    def get_move(self, perspective: PlayerPerspective, leader_move: Optional[Move]) -> Move:
+        if perspective.get_phase() == GamePhase.TWO:
+            return self.delegate_phase2.get_move(perspective, leader_move)
+        else:
+            return self.delegate_phase1.get_move(perspective, leader_move)
