@@ -9,5 +9,11 @@ from .gui.guibot import SchnapsenServer
 from .minimax import MiniMaxBot
 from .bully_bot import BullyBot
 from .HybridBot import HybridBot
+from .HybridBotProb import HybridBotProb
 from .train_HybridBot import train_bot
-__all__ = ["RandBot", "AlphaBetaBot", "RdeepBot", "MLDataBot", "MLPlayingBot", "train_ML_model", "SchnapsenServer", "MiniMaxBot", "BullyBot","HybridBot","train_bot"]
+from .HybridBotTrump import HybridBotTrump
+from .HybridBotEndgame import HybridBotEndgame
+__all__ = ["RandBot", "AlphaBetaBot", "RdeepBot", "MLDataBot", 
+           "MLPlayingBot", "train_ML_model", "SchnapsenServer", "MiniMaxBot", 
+           "BullyBot","HybridBot","train_bot","HybridBotProb"
+           ,"HybridBotTrump","HybridBotEndgame"]

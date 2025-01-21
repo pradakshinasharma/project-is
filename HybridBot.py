@@ -3,14 +3,19 @@ from schnapsen.game import Bot, PlayerPerspective, Move, GamePhase
 from schnapsen.bots.minimax import MiniMaxBot
 from schnapsen.bots.ml_bot import MLPlayingBot
 import pathlib
+import random
 
 class HybridBot(Bot):
-    def __init__(self, model_location: Optional[pathlib.Path] = None):
+    def __init__(self, rng: random.Random, model_location: Optional[pathlib.Path] = None):
         """
         Initialize the hybrid bot with both ML (Phase 1) and Minimax (Phase 2) capabilities
+        
+        :param rng: Random number generator
+        :param model_location: Optional path to the trained ML model
         """
+        super().__init__(name="HybridBot")
         # Initialize minimax bot for phase 2
-        self.delegate_phase2 = MiniMaxBot()
+        self.delegate_phase2 = MiniMaxBot(rng)
         
         # Handle ML bot model for phase 1
         if model_location is None:
